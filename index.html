@@ -94,7 +94,7 @@ nav.glass,nav.glass.on-dark{--tone:blur(4px) brightness(.4)}nav a{color:#fff}#le
 <h3>Long stories, opening scenes</h3><div class="wide" id="wide"></div><h3>Shorts and 3D motion</h3><div class="tall" id="tall"></div></section>
 
 <section id="about"><div class="about"><div><h2>A student who finishes the job</h2><p>I'm in my 3rd year of BSCA at Mindanao State University, Tawi-Tawi College of Technology and Oceanography.</p><p>Outside class I run TechSci, my own YouTube channel about science and psychology. It taught me to plan content, edit it, check it and post it on time. I'd like to do the same for you.</p></div>
-<dl><div><dt>School</dt><dd>MSU-TCTO</dd></div><div><dt>Course</dt><dd>BSCA, 3rd year</dd></div><div><dt>Languages</dt><dd>English, Filipino</dd></div><div><dt>Tools</dt><dd>YouTube Studio, TikTok Studio, Blender, FFmpeg, AI assistants</dd></div></dl></div></section>
+<dl><div><dt>School</dt><dd>MSU-TCTO</dd></div><div><dt>Course</dt><dd>BSCA, 3rd year</dd></div><div><dt>Languages</dt><dd>English, Filipino</dd></div><div><dt>Platforms</dt><dd>I can work on any platform you use</dd></div><div><dt>Tools</dt><dd>YouTube Studio, TikTok Studio, Blender, FFmpeg, AI assistants</dd></div></dl></div></section>
 
 <section id="contact"><div class="wall" aria-hidden="true"><div class="rows"></div></div><div class="card glass" data-bezel="46" data-bend="90"><h2>Tell me what you need done</h2><p>Send me the task and your deadline. I'll reply with questions, if I have any, and when I can finish it.</p><div class="acts" id="links"></div><p id="mail"></p></div></section>
 </main>
@@ -102,14 +102,14 @@ nav.glass,nav.glass.on-dark{--tone:blur(4px) brightness(.4)}nav a{color:#fff}#le
 <dialog aria-label="Video"><video controls playsinline></video><p></p><button aria-label="Close">×</button></dialog>
 <script>
 // ===== YOUR CONTACT DETAILS: fill these in. Empty ones stay hidden. =====
-const CONTACT={email:'ujingkhadz@gmail.com',facebook:'',linkedin:'',youtube:''};
+const CONTACT={email:'ujingkhadz@gmail.com',facebook:'',linkedin:'',onlinejobs:'https://www.onlinejobs.ph/jobseekers/info/5241317',youtube:''};
 const WORK={wide:[['skylab','The Skylab rescue','History story with 3D space scenes'],['culion','The island with its own money','Philippine history, animated'],['gage','Phineas Gage','True story with real photos']],
 tall:[['tickle',"Why can't you tickle yourself?",'Science Short'],['skin',"Your skin can't feel wet",'Science Short'],['onecell','You started as one cell','Motion graphics'],['dna','How your cells copy DNA','3D animation'],['rain','Rainy street at night','3D scene']]};
 const $=(s,p=document)=>p.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // diagonal words
 for(const r of document.querySelectorAll('.rows'))r.innerHTML=Array.from({length:15},(_,i)=>'<div>'+(['Virtual assistant ','Video editing ','Research '][i%3]).repeat(9)+'</div>').join('');
 // contact buttons
-{const n={email:'Email me',facebook:'Facebook',linkedin:'LinkedIn',youtube:'YouTube channel'};let first=1;for(const[k,v]of Object.entries(CONTACT))if(v){const a=document.createElement('a');a.className='btn '+(first?'solid':'glass');a.textContent=n[k];a.href=k==='email'?'mailto:'+v:v;if(k==='email')a.title=v;if(k!=='email'){a.target='_blank';a.rel='noopener'}first=0;$('#links').append(a)}}
+{const n={email:'Email me',facebook:'Facebook',linkedin:'LinkedIn',onlinejobs:'OnlineJobs.ph',youtube:'YouTube channel'};let first=1;for(const[k,v]of Object.entries(CONTACT))if(v){const a=document.createElement('a');a.className='btn '+(first?'solid':'glass');a.textContent=n[k];a.href=k==='email'?'mailto:'+v:v;if(k==='email')a.title=v;if(k!=='email'){a.target='_blank';a.rel='noopener'}first=0;$('#links').append(a)}}
 $("#mail").textContent=CONTACT.email;
 // video cards
 for(const[k,L]of Object.entries(WORK))for(const[id,t,d]of L){const b=document.createElement('button');b.className='v';b.innerHTML=`<span class="pic"><img loading="lazy" src="img/${id}.webp" alt=""><span class="play glass" data-bezel="24" data-bend="44"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.6c0-1 1-1.6 1.900-1.100l13 8.400c.8.500.8 1.700 0 2.200l-13 8.400C7 22 6 21.400 6 20.400z"/></svg></span></span><b></b><small></small>`;$('b',b).textContent=t;$('small',b).textContent=d;b.setAttribute('aria-label','Play video: '+t);b.onclick=()=>show(id,t);$('#'+k).append(b);
