@@ -57,7 +57,27 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 @media(max-width:900px){h1{font-size:clamp(3.4rem,18vw,8.4rem)}#top{grid-template-columns:minmax(0,1fr);min-height:0}.intro{padding:110px var(--pad) 0}.wall{inset:46% 0 0 0;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.rows{font-size:96px;rotate:-38deg}.rows div:nth-child(3n){font-size:64px}.me{margin:26px auto 0;width:min(94%,520px)}.me img{max-height:none}.serve,.about{grid-template-columns:minmax(0,1fr)}.serve h2{position:static}.wide{grid-template-columns:minmax(0,1fr)}.tall{grid-template-columns:repeat(2,minmax(0,1fr))}#drop{width:130px;height:130px}}
 @media(max-width:520px){nav a{padding:11px 13px;font-size:15px}.tall{gap:22px 12px}dl div{grid-template-columns:6rem 1fr}.card{border-radius:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rows div{animation:none}*{transition:none!important}}
-</style></head><body>
+/* ===== black and neon look, moving lights behind the whole page ===== */
+:root{--paper:#05060c;--ink:#f3f8ff;--soft:#b3c0d4;--line:#ffffff2b;--cy:#29e6ff;--vi:#9a6bff;--pk:#ff3fb4;color-scheme:dark}
+:focus-visible{outline-color:var(--cy)}
+.neon{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.neon i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;will-change:transform;animation:roam 26s ease-in-out infinite alternate}
+.neon i:nth-child(1){left:-38vmax;top:-34vmax;background:radial-gradient(closest-side,#12b9e04d,#0000)}
+.neon i:nth-child(2){right:-36vmax;top:-14vmax;background:radial-gradient(closest-side,#7c3dff57,#0000);animation-duration:33s;animation-delay:-14s}
+.neon i:nth-child(3){left:4vmax;bottom:-56vmax;background:radial-gradient(closest-side,#ff2fa345,#0000);animation-duration:39s;animation-delay:-22s}
+@keyframes roam{from{transform:translate(0,0) scale(1)}50%{transform:translate(22vmax,14vmax) scale(1.18)}to{transform:translate(-8vmax,24vmax) scale(.92)}}
+.dark{background:none}
+.glass{box-shadow:0 10px 30px #0008}
+.solid,.card .solid{background:var(--cy);color:#031018;box-shadow:0 0 26px #29e6ff66}
+.btn.glass,.card .btn.glass{--tone:blur(3px) brightness(.75);background:#ffffff1a;color:#fff}
+nav.glass,nav.glass.on-dark{--tone:blur(4px) brightness(.4)}nav a{color:#fff}#lens,.on-dark #lens{background:#ffffff30;box-shadow:inset 1px 1px 1px #ffffffb0,0 2px 8px #0006}
+.rows,.rows div:nth-child(even){--c:var(--cy)}.rows div{color:#17143a}
+.rows div:nth-child(even){color:#0000;-webkit-text-stroke:2.5px var(--c)}.rows div:nth-child(4n){--c:var(--vi)}.rows div:nth-child(6n){--c:var(--pk)}
+.card{--tone:brightness(.32) blur(6px)}
+.plate{--tone:brightness(.34) blur(3px)}#drop.glass{--tone:brightness(1.35)}
+@media(max-width:900px){.rows div:nth-child(even){-webkit-text-stroke-width:1.8px}}
+@media(prefers-reduced-motion:reduce){.neon i{animation:none}}
+</style></head><body><div class="neon" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="glass" aria-label="Main"><span id="lens"></span><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <main>
 <section id="top"><div class="wall" aria-hidden="true"><div class="rows"></div></div><div id="drop" class="glass" data-bezel="70" data-bend="120" aria-hidden="true"></div>
@@ -82,7 +102,7 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 <dialog aria-label="Video"><video controls playsinline></video><p></p><button aria-label="Close">×</button></dialog>
 <script>
 // ===== YOUR CONTACT DETAILS: fill these in. Empty ones stay hidden. =====
-const CONTACT={email:'ujingkhadz@gmail.com',facebook:'https://www.facebook.com/khadz.ujing.1',linkedin:'',youtube:'https://www.youtube.com/@KhadzUjing-h5i'};
+const CONTACT={email:'ujingkhadz@gmail.com',facebook:'',linkedin:'',youtube:''};
 const WORK={wide:[['skylab','The Skylab rescue','History story with 3D space scenes'],['culion','The island with its own money','Philippine history, animated'],['gage','Phineas Gage','True story with real photos']],
 tall:[['tickle',"Why can't you tickle yourself?",'Science Short'],['skin',"Your skin can't feel wet",'Science Short'],['onecell','You started as one cell','Motion graphics'],['dna','How your cells copy DNA','3D animation'],['rain','Rainy street at night','3D scene']]};
 const $=(s,p=document)=>p.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
