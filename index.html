@@ -77,12 +77,18 @@ nav.glass,nav.glass.on-dark{--tone:blur(4px) brightness(.4)}nav a{color:#fff}#le
 .plate{--tone:brightness(.34) blur(3px)}#drop.glass{--tone:brightness(1.35)}
 @media(max-width:900px){.rows div:nth-child(even){-webkit-text-stroke-width:1.8px}}
 @media(prefers-reduced-motion:reduce){.neon i{animation:none}}
+@media(max-width:620px){.me{width:100%}.me .plate{bottom:14px}}
+/* photo melts into the page: a dark haze behind the lower body, a neon glow behind the shoulders */
+.me{isolation:isolate}.me::before,.me::after{content:'';position:absolute;pointer-events:none;z-index:-1}.me::before{inset:34% -16% -12%;background:radial-gradient(closest-side,#060612 38%,#060612d0 62%,#06061200)}.me::after{inset:0 -30% 10%;background:radial-gradient(30% 48% at 34% 50%,#12b9e038,#12b9e014 55%,#12b9e000),radial-gradient(30% 48% at 66% 50%,#8a3dff4d,#8a3dff1c 55%,#8a3dff00)}
+/* buttons: soft glass, blue liquid while clicked */
+.btn.glass{transition:transform .35s cubic-bezier(.3,1.7,.5,1),color .16s,box-shadow .35s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}.liq canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-1;pointer-events:none}.btn.glass.lit,.card .btn.glass.lit{color:#04141c;box-shadow:0 0 30px #29e6ff80,0 8px 26px #0008}.liq.flat.lit{background:var(--cy)!important}
+nav a.liq{position:relative;isolation:isolate;border-radius:99px;transition:color .16s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}nav a.liq.lit{color:#04141c}.play path{transition:fill .16s}.play.lit{box-shadow:0 0 34px #29e6ff90}.play.lit path{fill:#04141c}.v{-webkit-tap-highlight-color:transparent}dialog>button.liq{isolation:isolate;overflow:visible}dialog>button.lit{color:#04141c}dialog{padding:0 6px 6px}dialog p{min-height:44px;display:flex;align-items:center}dialog>button.liq{right:6px;bottom:6px}footer a{transition:color .16s;-webkit-tap-highlight-color:transparent}footer a:active{color:var(--cy)}
 </style></head><body><div class="neon" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="glass" aria-label="Main"><span id="lens"></span><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <main>
 <section id="top"><div class="wall" aria-hidden="true"><div class="rows"></div></div><div id="drop" class="glass" data-bezel="70" data-bend="120" aria-hidden="true"></div>
-<div class="intro"><h1>Alkhadzmar A. Ujing</h1><p>I help busy people get their videos edited, their posts uploaded and their research done.</p><div class="acts"><a class="btn solid" href="#work">See my work</a><a class="btn glass" href="#contact">Contact me</a></div></div>
-<div class="me"><img src="img/me.webp" width="976" height="1091" alt="Alkhadzmar A. Ujing in a teal and white school jacket"><div class="plate glass" data-bezel="24" data-bend="46"><b>Virtual Assistant</b>3rd year BSCA student, <span style="white-space:nowrap">MSU-TCTO</span></div></div></section>
+<div class="intro"><h1>Alkhadzmar A. Ujing</h1><p>I help busy people get their videos edited, their posts uploaded and their research done.</p><div class="acts"><a class="btn glass" href="#work">See my work</a><a class="btn glass" href="#contact">Contact me</a></div></div>
+<div class="me"><img src="img/me3.webp" width="1286" height="1404" alt="Alkhadzmar A. Ujing in an orange hoodie, with sunglasses pushed up on the head"><div class="plate glass" data-bezel="24" data-bend="46"><b>Virtual Assistant</b>3rd year BSCA student, <span style="white-space:nowrap">MSU-TCTO</span></div></div></section>
 
 <section id="services"><div class="serve"><h2>What I can take off your hands</h2><ul>
 <li><h3>Video editing</h3><p>Shorts, Reels, TikToks and longer YouTube videos, with captions, sound effects, music and thumbnails.</p></li>
@@ -109,7 +115,7 @@ const $=(s,p=document)=>p.querySelector(s),calm=matchMedia('(prefers-reduced-mot
 // diagonal words
 for(const r of document.querySelectorAll('.rows'))r.innerHTML=Array.from({length:15},(_,i)=>'<div>'+(['Virtual assistant ','Video editing ','Research '][i%3]).repeat(9)+'</div>').join('');
 // contact buttons
-{const n={email:'Email me',facebook:'Facebook',linkedin:'LinkedIn',onlinejobs:'OnlineJobs.ph',youtube:'YouTube channel'};let first=1;for(const[k,v]of Object.entries(CONTACT))if(v){const a=document.createElement('a');a.className='btn '+(first?'solid':'glass');a.textContent=n[k];a.href=k==='email'?'mailto:'+v:v;if(k==='email')a.title=v;if(k!=='email'){a.target='_blank';a.rel='noopener'}first=0;$('#links').append(a)}}
+{const n={email:'Email me',facebook:'Facebook',linkedin:'LinkedIn',onlinejobs:'OnlineJobs.ph',youtube:'YouTube channel'};for(const[k,v]of Object.entries(CONTACT))if(v){const a=document.createElement('a');a.className='btn glass';a.textContent=n[k];a.href=k==='email'?'mailto:'+v:v;if(k==='email')a.title=v;if(k!=='email'){a.target='_blank';a.rel='noopener'}$('#links').append(a)}}
 $("#mail").textContent=CONTACT.email;
 // video cards
 for(const[k,L]of Object.entries(WORK))for(const[id,t,d]of L){const b=document.createElement('button');b.className='v';b.innerHTML=`<span class="pic"><img loading="lazy" src="img/${id}.webp" alt=""><span class="play glass" data-bezel="24" data-bend="44"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.6c0-1 1-1.6 1.900-1.100l13 8.400c.8.500.8 1.700 0 2.200l-13 8.400C7 22 6 21.400 6 20.400z"/></svg></span></span><b></b><small></small>`;$('b',b).textContent=t;$('small',b).textContent=d;b.setAttribute('aria-label','Play video: '+t);b.onclick=()=>show(id,t);$('#'+k).append(b);
@@ -127,6 +133,20 @@ function bend(el){const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeigh
  f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>`+ch('r',k,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('g',k*1.06,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('b',k*1.12,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')+'<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>';
  defs.append(f);el.style.backdropFilter=`url(#${id}) var(--tone,brightness(1.06))`}
 if(bends){const ro=new ResizeObserver(L=>L.forEach(e=>bend(e.target)));document.querySelectorAll('.glass').forEach(e=>ro.observe(e))}
+// ===== buttons: press anything clickable and blue liquid spreads from that spot while the glass wobbles, then it drains back to clear glass =====
+// b = the shape that fills, t = what you press
+for(const[b,t]of[...[...document.querySelectorAll('.btn,nav a,dialog>button')].map(e=>[e,e]),...[...document.querySelectorAll('.v')].map(e=>[$('.play',e),e])]){let off=0;b.classList.add('liq');
+ if(calm){b.classList.add('flat');t.addEventListener('click',()=>{b.classList.add('lit');clearTimeout(off);off=setTimeout(()=>b.classList.remove('lit'),900)});continue}
+ const c=document.createElement('canvas'),k=c.getContext('2d');b.append(c);let to=0,p=0,v=0,j=0,jv=0,x=0,y=0,run=0,was=0,held=0,W=0,H=0,far=1;
+ const down=(X,Y)=>{W=b.offsetWidth;H=b.offsetHeight;const q=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}k.setTransform(c.width/W,0,0,c.height/H,0,0);if(p<.05){x=X;y=Y}far=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.3;to=1;jv+=1.9;clearTimeout(off);if(!run){run=1;was=performance.now();requestAnimationFrame(go)}},
+ up=()=>{if(to){jv-=1.5;clearTimeout(off);off=setTimeout(()=>{to=0;jv+=1.1},850)}};
+ function go(ms){const dt=Math.min(.033,(ms-was)/1000);was=ms;for(let i=0;i<3;i++){const s=dt/3;v+=((to-p)*(to?64:46)-v*(to?11.5:12))*s;p+=v*s;jv+=(-j*420-jv*12)*s;j+=jv*s}
+  const s=ms/1000,R=Math.max(0,p)*far,a=.05+Math.min(.16,Math.abs(v)*.045);b.style.scale=`${1+j} ${1-j*1.5}`;b.classList.toggle('lit',p>.5);k.clearRect(0,0,W,H);
+  if(R>.6){const L=new Path2D();for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,q=R*(1+a*(Math.sin(t*3+s*9)*.6+Math.sin(t*5-s*13)*.4)),X=x+Math.cos(t)*q,Y=y+Math.sin(t)*q;i?L.lineTo(X,Y):L.moveTo(X,Y)}L.closePath();
+   const g=k.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7df1ff');g.addColorStop(.45,'#29e6ff');g.addColorStop(1,'#12bdf0');k.save();k.clip(L);k.fillStyle=g;k.fillRect(0,0,W,H);k.lineWidth=9;k.strokeStyle='#ffffff40';k.stroke(L);k.lineWidth=3;k.strokeStyle='#ffffffd0';k.stroke(L);k.restore()}
+  if(!to&&p<.004&&Math.abs(v)<.02&&Math.abs(j)<.0015&&Math.abs(jv)<.03){run=p=v=j=jv=0;b.style.scale='';k.clearRect(0,0,W,H);b.classList.remove('lit');return}requestAnimationFrame(go)}
+ t.addEventListener('pointerdown',e=>{if(e.button)return;const r=b.getBoundingClientRect();held=1;down(Math.max(4,Math.min(r.width-4,e.clientX-r.left)),Math.max(4,Math.min(r.height-4,e.clientY-r.top)))});for(const n of['pointerup','pointercancel','pointerleave'])t.addEventListener(n,()=>{if(held){held=0;up()}});
+ t.addEventListener('click',e=>{if(!e.detail){down(b.offsetWidth/2,b.offsetHeight/2);up()}});t.draggable=false}
 // springs: the menu drop and the big drop behind the photo
 const nav=$('nav'),links=[...nav.querySelectorAll('a')],lens=$('#lens');let act=null,hov=null;const N={x:0,w:0,vx:0,vw:0,o:0};
 const secs=links.map(a=>$(a.hash));function where(){const y=innerHeight*.4;act=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)act=links[i]});if(scrollY+innerHeight>document.documentElement.scrollHeight-60)act=links.at(-1);const w=$('#work').getBoundingClientRect();nav.classList.toggle('on-dark',w.top<44&&w.bottom>44);links.forEach(a=>a===act?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
