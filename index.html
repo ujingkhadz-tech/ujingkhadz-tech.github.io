@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alkhadzmar A. Ujing | Virtual Assistant</title>
+<meta name="description" content="Virtual assistant for video editing, social media uploads, content research and admin work. 3rd year BSCA student at MSU-TCTO.">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Figtree;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2);font-display:swap}
+:root{--paper:#e2e6eb;--ink:#0b2233;--soft:#3d5363;--teal:#0a7480;--deep:#0a2b40;--line:#0b223326;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}h2{font-size:clamp(2.3rem,5vw,4.2rem)}h3{font-size:1.3rem;line-height:1.3;margin:0}p{margin:0;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid #0a7480;outline-offset:3px}.dark :focus-visible{outline-color:#fff}
+section{padding:clamp(72px,10vw,136px) var(--pad)}
+/* liquid glass: clear centre, bent rim. The bend itself is added by the script below */
+.glass{position:relative;isolation:isolate;-webkit-backdrop-filter:blur(5px) var(--tone,brightness(1.06));backdrop-filter:blur(5px) var(--tone,brightness(1.06));box-shadow:0 10px 30px #06182630,0 1px 3px #06182626}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1.5px 1.5px 1px #ffffffd9,inset -1px -1px 1px #ffffff80,inset 0 0 14px #ffffff38}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.btn:hover{transform:scale(1.045)}.btn:active{transform:scale(.97)}
+.solid{background:var(--ink);color:#fff}.btn.glass{--tone:blur(3px) contrast(.32) brightness(1.75)}.card .btn.glass{--tone:blur(3px) brightness(1.3)}
+/* menu */
+nav.glass{position:fixed;z-index:20;top:16px;left:50%;translate:-50% 0;border-radius:99px;padding:6px;display:flex;--tone:blur(3px) contrast(.32) brightness(1.75)}
+nav a{position:relative;z-index:1;padding:11px 20px;border-radius:99px;font-weight:600;font-size:16px;line-height:1.4;text-decoration:none;color:var(--ink);transition:color .25s}
+nav.glass.on-dark{--tone:blur(3px) contrast(.6) brightness(.42)}nav.on-dark a{color:#fff}
+#lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:80px;border-radius:99px;background:#ffffff59;box-shadow:inset 1px 1px 1px #fff,0 2px 8px #0618262e}.on-dark #lens{background:#ffffff30}
+/* first screen */
+#top{position:relative;min-height:min(100svh,960px);padding:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);overflow:hidden}
+.intro{position:relative;z-index:4;align-self:center;padding:110px 0 70px var(--pad)}
+h1{font-size:clamp(3.2rem,7.5vw,7.8rem);text-transform:uppercase}
+.intro p{font-size:clamp(1.1rem,1.5vw,1.35rem);margin:26px 0 34px;max-width:33ch;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.wall{position:absolute;inset:0 0 0 40%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000 0,#0001 14%,#0006 27%,#000 46%);mask:linear-gradient(90deg,#0000 0,#0001 14%,#0006 27%,#000 46%)}
+.rows{position:absolute;left:50%;top:50%;width:2600px;translate:-50% -50%;rotate:-38deg;font:400 150px/1.12 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;color:#0a0d12}
+.rows div{animation:drift 60s linear infinite}.rows div:nth-child(even){animation-direction:reverse;color:#0000;-webkit-text-stroke:3px #0a0d12}.rows div:nth-child(3n){font-size:96px}
+@keyframes drift{from{transform:translateX(-600px)}to{transform:translateX(0)}}
+.me{position:relative;align-self:end;justify-self:center;z-index:3;width:min(100%,680px);margin-right:var(--pad)}.me img{display:block;width:100%;height:auto;max-height:86svh;object-fit:contain;object-position:bottom}
+.plate{position:absolute;left:50%;bottom:34px;translate:-50% 0;width:min(92%,470px);padding:20px 30px;border-radius:34px;color:#fff;text-align:center;font-weight:600;line-height:1.45;--tone:brightness(.42);text-shadow:0 1px 3px #0009}.plate b{display:block;font-size:1.35rem;font-weight:700}
+#drop.glass{position:absolute;z-index:2;left:0;top:0;width:210px;height:210px;border-radius:50%;pointer-events:none;--tone:brightness(1.02)}
+/* services */
+.serve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(32px,7vw,120px)}.serve h2{position:sticky;top:110px;align-self:start}
+.serve ul{list-style:none;margin:0;padding:0}.serve li{padding:28px 0;border-top:1px solid var(--line)}.serve li:last-child{border-bottom:1px solid var(--line)}.serve p{color:var(--soft);margin-top:8px}
+/* work */
+.dark{background:var(--deep);color:#fff}.dark .note{color:#c2d3dd;margin-top:18px}
+#work h3{margin:64px 0 20px}.wide{display:grid;grid-template-columns:2.36fr 1fr;grid-template-rows:auto auto;gap:18px;align-items:start}.wide .v:first-child{grid-row:span 2}.tall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.v{display:flex;flex-direction:column;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.pic{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:16/9;background:#06182a;width:100%}.tall .pic{aspect-ratio:9/16}
+.pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;--tone:brightness(.85);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}.play svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;translate:2px 0;filter:drop-shadow(0 1px 3px #0009)}.v:hover .play{transform:scale(1.12)}
+.v b{margin-top:12px;font-size:1.05rem;line-height:1.35}.v small{font-size:.95rem;color:#c2d3dd;line-height:1.45;margin-top:2px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px clamp(32px,7vw,120px)}.about p{font-size:1.2rem;margin-top:26px}.about p+p{margin-top:16px}
+dl{margin:0;align-self:end}dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}dt{font-weight:700}dd{margin:0;color:var(--soft)}
+/* contact */
+#contact{position:relative;overflow:hidden;min-height:620px;display:grid;place-items:center;text-align:center;isolation:isolate}#contact .wall{inset:0;-webkit-mask:none;mask:none;z-index:-1}
+.card{border-radius:52px;padding:clamp(40px,6vw,76px) clamp(24px,6vw,90px);color:#fff;--tone:brightness(.3) blur(7px);display:grid;justify-items:center;gap:22px;max-width:820px}.card p{font-size:1.15rem}.card .acts{justify-content:center;margin-top:10px}.card .solid{background:#fff;color:var(--ink)}
+footer{padding:26px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:1rem;color:var(--soft)}
+dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:#04121ff0}dialog video{display:block;max-width:92vw;max-height:82svh;border-radius:18px;background:#000}dialog p{margin:12px 60px 0 2px;font-weight:600}dialog button{position:absolute;right:0;bottom:-8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0b2233;font:700 22px/1 Figtree;cursor:pointer}
+@media(max-width:900px){h1{font-size:clamp(3.4rem,18vw,8.4rem)}#top{grid-template-columns:minmax(0,1fr);min-height:0}.intro{padding:110px var(--pad) 0}.wall{inset:46% 0 0 0;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.rows{font-size:96px;rotate:-38deg}.rows div:nth-child(3n){font-size:64px}.me{margin:26px auto 0;width:min(94%,520px)}.me img{max-height:none}.serve,.about{grid-template-columns:minmax(0,1fr)}.serve h2{position:static}.wide{grid-template-columns:minmax(0,1fr)}.tall{grid-template-columns:repeat(2,minmax(0,1fr))}#drop{width:130px;height:130px}}
+@media(max-width:520px){nav a{padding:11px 13px;font-size:15px}.tall{gap:22px 12px}dl div{grid-template-columns:6rem 1fr}.card{border-radius:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rows div{animation:none}*{transition:none!important}}
+</style></head><body>
+<nav class="glass" aria-label="Main"><span id="lens"></span><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="top"><div class="wall" aria-hidden="true"><div class="rows"></div></div><div id="drop" class="glass" data-bezel="70" data-bend="120" aria-hidden="true"></div>
+<div class="intro"><h1>Alkhadzmar A. Ujing</h1><p>I help busy people get their videos edited, their posts uploaded and their research done.</p><div class="acts"><a class="btn solid" href="#work">See my work</a><a class="btn glass" href="#contact">Contact me</a></div></div>
+<div class="me"><img src="img/me.webp" width="976" height="1091" alt="Alkhadzmar A. Ujing in a teal and white school jacket"><div class="plate glass" data-bezel="24" data-bend="46"><b>Virtual Assistant</b>3rd year BSCA student, <span style="white-space:nowrap">MSU-TCTO</span></div></div></section>
+
+<section id="services"><div class="serve"><h2>What I can take off your hands</h2><ul>
+<li><h3>Video editing</h3><p>Shorts, Reels, TikToks and longer YouTube videos, with captions, sound effects, music and thumbnails.</p></li>
+<li><h3>Social media uploads</h3><p>Titles, descriptions, hashtags and scheduled posts on YouTube and TikTok, so your page keeps moving.</p></li>
+<li><h3>Content research</h3><p>Topic ideas, short scripts and facts checked against their sources, ready for you to approve.</p></li>
+<li><h3>Admin support</h3><p>Organizing files, data entry, and keeping lists and schedules up to date.</p></li></ul></div></section>
+
+<section id="work" class="dark"><h2>Work samples</h2><p class="note">Videos I produced for my own channels, from idea to final export, using AI-assisted tools. The narration is an AI voice. Click any video to play it with sound.</p>
+<h3>Long stories, opening scenes</h3><div class="wide" id="wide"></div><h3>Shorts and 3D motion</h3><div class="tall" id="tall"></div></section>
+
+<section id="about"><div class="about"><div><h2>A student who finishes the job</h2><p>I'm in my 3rd year of BSCA at Mindanao State University, Tawi-Tawi College of Technology and Oceanography, and a Dean's Lister.</p><p>Outside class I run TechSci, my own YouTube channel about science and psychology. It taught me to plan content, edit it, check it and post it on time. I'd like to do the same for you.</p></div>
+<dl><div><dt>School</dt><dd>MSU-TCTO</dd></div><div><dt>Course</dt><dd>BSCA, 3rd year</dd></div><div><dt>Award</dt><dd>Dean's Lister</dd></div><div><dt>Languages</dt><dd>English, Filipino</dd></div><div><dt>Tools</dt><dd>YouTube Studio, TikTok Studio, Blender, FFmpeg, AI assistants</dd></div></dl></div></section>
+
+<section id="contact"><div class="wall" aria-hidden="true"><div class="rows"></div></div><div class="card glass" data-bezel="46" data-bend="90"><h2>Tell me what you need done</h2><p>Send me the task and your deadline. I'll reply with questions, if I have any, and when I can finish it.</p><div class="acts" id="links"></div><p id="mail"></p></div></section>
+</main>
+<footer><span>Alkhadzmar A. Ujing, Virtual Assistant</span><a href="credits.html">Photo credits for the videos</a></footer>
+<dialog aria-label="Video"><video controls playsinline></video><p></p><button aria-label="Close">×</button></dialog>
+<script>
+// ===== YOUR CONTACT DETAILS: fill these in. Empty ones stay hidden. =====
+const CONTACT={email:'ujingkhadz@gmail.com',facebook:'https://www.facebook.com/khadz.ujing.1',linkedin:'',youtube:'https://www.youtube.com/@KhadzUjing-h5i'};
+const WORK={wide:[['skylab','The Skylab rescue','History story with 3D space scenes'],['culion','The island with its own money','Philippine history, animated'],['gage','Phineas Gage','True story with real photos']],
+tall:[['tickle',"Why can't you tickle yourself?",'Science Short'],['skin',"Your skin can't feel wet",'Science Short'],['onecell','You started as one cell','Motion graphics'],['dna','How your cells copy DNA','3D animation'],['rain','Rainy street at night','3D scene']]};
+const $=(s,p=document)=>p.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// diagonal words
+for(const r of document.querySelectorAll('.rows'))r.innerHTML=Array.from({length:15},(_,i)=>'<div>'+(['Virtual assistant ','Video editing ','Research '][i%3]).repeat(9)+'</div>').join('');
+// contact buttons
+{const n={email:'Email me',facebook:'Facebook',linkedin:'LinkedIn',youtube:'YouTube channel'};let first=1;for(const[k,v]of Object.entries(CONTACT))if(v){const a=document.createElement('a');a.className='btn '+(first?'solid':'glass');a.textContent=n[k];a.href=k==='email'?'mailto:'+v:v;if(k==='email')a.title=v;if(k!=='email'){a.target='_blank';a.rel='noopener'}first=0;$('#links').append(a)}}
+$("#mail").textContent=CONTACT.email;
+// video cards
+for(const[k,L]of Object.entries(WORK))for(const[id,t,d]of L){const b=document.createElement('button');b.className='v';b.innerHTML=`<span class="pic"><img loading="lazy" src="img/${id}.webp" alt=""><span class="play glass" data-bezel="24" data-bend="44"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.6c0-1 1-1.6 1.900-1.100l13 8.400c.8.500.8 1.700 0 2.200l-13 8.400C7 22 6 21.400 6 20.400z"/></svg></span></span><b></b><small></small>`;$('b',b).textContent=t;$('small',b).textContent=d;b.setAttribute('aria-label','Play video: '+t);b.onclick=()=>show(id,t);$('#'+k).append(b);
+ if(!calm&&matchMedia('(hover:hover)').matches){let v;b.onmouseenter=()=>{v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=`video/${id}.mp4`;const p=$('.pic',b);v.onplaying=()=>v&&$('.play',b).before(v);v.play().catch(()=>{})};b.onmouseleave=()=>{v?.pause();v?.remove();v=null}}}
+const D=$('dialog'),dv=$('video',D);function show(id,t){dv.src=`video/${id}.mp4`;dv.poster=`img/${id}.webp`;$('p',D).textContent=t;D.showModal();dv.play().catch(()=>{})}
+D.onclose=()=>{dv.pause();dv.removeAttribute('src');dv.load()};D.onclick=e=>{if(e.target===D||e.target.tagName==='BUTTON')D.close()};
+// ===== liquid glass: a rim that bends what is behind it (Chrome and Edge). Other browsers get soft clear glass =====
+const bends=/Chrom(e|ium)\//.test(navigator.userAgent),NS='http://www.w3.org/2000/svg';let defs,gid=0;
+if(bends){const s=document.createElementNS(NS,'svg');s.setAttribute('width',0);s.setAttribute('height',0);s.style.position='absolute';s.setAttribute('aria-hidden','true');defs=s;document.body.append(s)}
+function bend(el){const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h||el._s===w+'x'+h)return;el._s=w+'x'+h;const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2),R=getComputedStyle(el).borderTopLeftRadius.endsWith('%')?Math.min(w,h)/2:r,bz=Math.min(+el.dataset.bezel||18,Math.min(w,h)/2),k=+el.dataset.bend||34;
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),I=x.createImageData(w,h),a=I.data;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-w/2+R,qy=Math.abs(py)-h/2+R,o=Math.hypot(Math.max(qx,0),Math.max(qy,0)),d=-(o+Math.min(Math.max(qx,qy),0)-R);let nx=0,ny=0;if(qx>0&&qy>0){nx=qx/o;ny=qy/o}else if(qx>qy)nx=1;else ny=1;nx*=Math.sign(px);ny*=Math.sign(py);const t=Math.max(0,Math.min(1,1-d/bz)),m=1-Math.sqrt(1-t*t),p=(j*w+i)*4;a[p]=128-nx*m*127;a[p+1]=128-ny*m*127;a[p+2]=128;a[p+3]=255}
+ x.putImageData(I,0,0);const id=el._id||(el._id='lg'+gid++);defs.querySelector('#'+id)?.remove();const ch=(n,s,mat)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${s}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix values="${mat}" result="${n}"/>`;
+ const f=document.createElementNS(NS,'filter');f.id=id;for(const[q,v]of Object.entries({filterUnits:'userSpaceOnUse',x:0,y:0,width:w,height:h,'color-interpolation-filters':'sRGB'}))f.setAttribute(q,v);
+ f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>`+ch('r',k,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('g',k*1.06,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch('b',k*1.12,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')+'<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>';
+ defs.append(f);el.style.backdropFilter=`url(#${id}) var(--tone,brightness(1.06))`}
+if(bends){const ro=new ResizeObserver(L=>L.forEach(e=>bend(e.target)));document.querySelectorAll('.glass').forEach(e=>ro.observe(e))}
+// springs: the menu drop and the big drop behind the photo
+const nav=$('nav'),links=[...nav.querySelectorAll('a')],lens=$('#lens');let act=null,hov=null;const N={x:0,w:0,vx:0,vw:0,o:0};
+const secs=links.map(a=>$(a.hash));function where(){const y=innerHeight*.4;act=null;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)act=links[i]});if(scrollY+innerHeight>document.documentElement.scrollHeight-60)act=links.at(-1);const w=$('#work').getBoundingClientRect();nav.classList.toggle('on-dark',w.top<44&&w.bottom>44);links.forEach(a=>a===act?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();nav.onpointerover=e=>{hov=e.target.closest('a')};nav.onpointerleave=()=>hov=null;
+const top_=$('#top'),drop=$('#drop'),P={x:0,y:0,vx:0,vy:0,on:0};let mouse=null;top_.onpointermove=e=>{if(e.pointerType==='mouse'){const r=top_.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top]}};top_.onpointerleave=()=>mouse=null;
+let last=0;function tick(ms){const dt=Math.min(.033,(ms-last)/1000);last=ms;const t=hov||act;if(t){const x=t.offsetLeft,w=t.offsetWidth;if(N.o<.02){N.x=x;N.w=w;N.vx=N.vw=0}N.vx+=((x-N.x)*260-N.vx*19)*dt;N.vw+=((w-N.w)*260-N.vw*19)*dt;N.x+=N.vx*dt;N.w+=N.vw*dt}N.o+=((t?1:0)-N.o)*Math.min(1,dt*10);const sq=Math.min(.22,Math.abs(N.vx)/4200);lens.style.cssText=`left:0;width:${N.w}px;transform:translateX(${N.x}px) scale(${1+sq},${1-sq});opacity:${N.o}`;
+ if(scrollY<top_.offsetHeight){const W=top_.offsetWidth,H=top_.offsetHeight,s=drop.offsetWidth,m=W<901,free=mouse&&mouse[0]>W*.52,s1=ms/1000,tx=free?mouse[0]:m?W*(.5+.33*Math.sin(s1*.4)):W*(.62+.1*Math.sin(s1*.42)),ty=free?mouse[1]:m?H*(.55+.05*Math.sin(s1*.7)):H*(.34+.15*Math.sin(s1*.61));if(!P.on){P.on=1;P.x=tx;P.y=ty}P.vx+=((tx-P.x)*42-P.vx*8.4)*dt;P.vy+=((ty-P.y)*42-P.vy*8.4)*dt;P.x+=P.vx*dt;P.y+=P.vy*dt;const v=Math.hypot(P.vx,P.vy),q=Math.min(.2,v/5200),a=Math.atan2(P.vy,P.vx);drop.style.transform=`translate(${P.x-s/2}px,${P.y-s/2}px) rotate(${a}rad) scale(${1+q},${1-q}) rotate(${-a}rad)`}
+ if(!calm||ms<400)requestAnimationFrame(tick)}requestAnimationFrame(tick);if(calm)addEventListener('scroll',()=>{last=performance.now()-16;N.o=0;tick(performance.now())},{passive:true});
+</script></body></html>
