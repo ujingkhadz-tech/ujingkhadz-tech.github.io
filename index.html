@@ -83,6 +83,9 @@ nav.glass,nav.glass.on-dark{--tone:blur(4px) brightness(.4)}nav a{color:#fff}#le
 /* buttons: soft glass, blue liquid while clicked */
 .btn.glass{transition:transform .35s cubic-bezier(.3,1.7,.5,1),color .16s,box-shadow .35s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}.liq canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-1;pointer-events:none}.btn.glass.lit,.card .btn.glass.lit{color:#04141c;box-shadow:0 0 30px #29e6ff80,0 8px 26px #0008}.liq.flat.lit{background:var(--cy)!important}
 nav a.liq{position:relative;isolation:isolate;border-radius:99px;transition:color .16s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}nav a.liq.lit{color:#04141c}.play path{transition:fill .16s}.play.lit{box-shadow:0 0 34px #29e6ff90}.play.lit path{fill:#04141c}.v{-webkit-tap-highlight-color:transparent}dialog>button.liq{isolation:isolate;overflow:visible}dialog>button.lit{color:#04141c}dialog{padding:0 6px 6px}dialog p{min-height:44px;display:flex;align-items:center}dialog>button.liq{right:6px;bottom:6px}footer a{transition:color .16s;-webkit-tap-highlight-color:transparent}footer a:active{color:var(--cy)}
+/* prices */
+.price li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center}.price .amt{font:400 clamp(2rem,3.6vw,3.1rem)/1.1 Anton,Impact,sans-serif;white-space:nowrap}.price .free{color:var(--cy)}.price .acts{margin-top:32px}
+@media(max-width:520px){.price li{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div class="neon" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="glass" aria-label="Main"><span id="lens"></span><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <main>
@@ -98,6 +101,14 @@ nav a.liq{position:relative;isolation:isolate;border-radius:99px;transition:colo
 
 <section id="work" class="dark"><h2>Work samples</h2><p class="note">Videos I produced for my own channels, from idea to final export, using AI-assisted tools. The narration is an AI voice. Click any video to play it with sound.</p>
 <h3>Long stories, opening scenes</h3><div class="wide" id="wide"></div><h3>Shorts and 3D motion</h3><div class="tall" id="tall"></div></section>
+
+<section id="pricing"><div class="serve price"><h2>Video prices</h2><div><ul>
+<li><div><h3>First-time clients</h3><p>One watermarked sample video, up to 30 seconds. 2 spots each month.</p></div><span class="amt free">Free</span></li>
+<li><div><h3>Short video</h3><p>Up to 30 seconds.</p></div><span class="amt">From $5</span></li>
+<li><div><h3>Long video</h3><p>Up to 5 minutes.</p></div><span class="amt">From $30</span></li></ul>
+<p style="margin-top:22px;color:var(--ink)"><b>Suggest a style.</b> Send a video you like and I'll tell you if I can match it.</p>
+<p style="margin-top:10px">Prices are per video, in US dollars, with one round of changes included. 3D and heavy animation cost more. I'll confirm the exact price before I start.</p>
+<div class="acts"><a class="btn glass" href="#contact">Ask for a free sample</a></div></div></div></section>
 
 <section id="about"><div class="about"><div><h2>A student who finishes the job</h2><p>I'm in my 3rd year of BSCA at Mindanao State University, Tawi-Tawi College of Technology and Oceanography.</p><p>Outside class I run TechSci, my own YouTube channel about science and psychology. It taught me to plan content, edit it, check it and post it on time. I'd like to do the same for you.</p></div>
 <dl><div><dt>School</dt><dd>MSU-TCTO</dd></div><div><dt>Course</dt><dd>BSCA, 3rd year</dd></div><div><dt>Languages</dt><dd>English, Filipino</dd></div><div><dt>Platforms</dt><dd>I can work on any platform you use</dd></div><div><dt>Editing style</dt><dd>After Effects, CapCut and DaVinci Resolve style edits</dd></div><div><dt>Tools</dt><dd>Claude AI, Blender, FFmpeg</dd></div></dl></div></section>
